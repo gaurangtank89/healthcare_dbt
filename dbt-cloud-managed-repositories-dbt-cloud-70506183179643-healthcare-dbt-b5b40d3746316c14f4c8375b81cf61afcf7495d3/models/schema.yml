@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: healthcare_silver
+    database: workspace
+    schema: hc_lab_silver
+    tables:
+      - name: claims_current
+        config:
+            loaded_at_field: event_ts
+            freshness:
+              warn_after: {count: 24, period: hour}
+              error_after: {count: 48, period: hour}
+      - name: patient_versions
+
+models:
+  - name: stg_claims
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_patients')
+                field: patient_id
+
+  - name: stg_patients
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+
+  - name: fct_claims
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+
+  - name: mart_daily_claims
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: claim_date
+        data_type: date
+        tests: [unique, not_null]
+      - name: claim_count
+        data_type: bigint
+      - name: total_amount
+        data_type: decimal(28,2)
