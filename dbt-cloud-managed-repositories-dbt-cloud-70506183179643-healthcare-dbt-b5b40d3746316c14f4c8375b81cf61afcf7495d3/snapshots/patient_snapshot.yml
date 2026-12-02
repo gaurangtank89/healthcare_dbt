@@ -1,0 +1,7 @@
+snapshots:
+  - name: patient_snapshot
+    relation: ref('stg_patients')
+    config:
+      unique_key: patient_id
+      strategy: check
+      check_cols: [state]
