@@ -12,3 +12,4 @@ qualify row_number() over (
              priority_value desc,
              event_id desc
 ) = 1
+
