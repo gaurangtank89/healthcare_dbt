@@ -1,0 +1,5 @@
+status,status_description,is_final
+PAID,Claim successfully paid,true
+REJECTED,Claim rejected,true
+PENDING,Awaiting processing,false
+SUBMITTED,Claim submitted,false
